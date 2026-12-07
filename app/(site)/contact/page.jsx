@@ -7,6 +7,7 @@ import WhatsAppIcon from "@/components/site/WhatsAppIcon";
 import { Reveal } from "@/components/site/Reveal";
 import { Mail, PenLine, Phone } from "lucide-react";
 import { SITE, whatsappLink } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 const ICONS = {
   whatsapp: <WhatsAppIcon className="size-5" />,
@@ -15,11 +16,12 @@ const ICONS = {
   form: <PenLine size={19} strokeWidth={1.6} />,
 };
 
-export const metadata = {
-  title: "Contact",
+export const metadata = pageMetadata({
+  title: "Hire a Freelance Web Developer in Mumbai",
   description:
-    "Hire Sachin Rathod, a freelance fullstack developer in Mumbai, to build your website, web app or mobile app. Reach out on WhatsApp, email, phone or the contact form.",
-};
+    "Hire a freelance fullstack developer in Mumbai for your website, web app or mobile app. Reach Sachin Rathod on WhatsApp, email or phone — replies within a day.",
+  path: "/contact",
+});
 
 const CHANNELS = [
   {

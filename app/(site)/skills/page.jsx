@@ -3,13 +3,16 @@ import VelocityMarquee from "@/components/site/VelocityMarquee";
 import { Reveal, RevealText } from "@/components/site/Reveal";
 import { getSkills, groupSkills } from "@/lib/content";
 import { SKILL_GROUPS } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 const pad = (n) => String(n).padStart(2, "0");
 
-export const metadata = {
-  title: "Skills",
-  description: "The languages, frameworks and tools Sachin Rathod uses to take products from idea to production.",
-};
+export const metadata = pageMetadata({
+  title: "Tech Stack: Next.js, React, Node.js & Flutter",
+  description:
+    "The languages, frameworks and tools Sachin Rathod uses to build websites, web apps and mobile apps — from React and Next.js to Node.js, MySQL and Flutter.",
+  path: "/skills",
+});
 
 export default async function SkillsPage() {
   const skills = await getSkills();

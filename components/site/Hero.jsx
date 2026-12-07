@@ -78,13 +78,17 @@ export default function Hero({ projectCount = 0, liveCount = 0, years = 0, stack
               Hi, I&apos;m
             </motion.p>
             <motion.h1
-              aria-label={SITE.name}
               style={{ x: nameX }}
               className="mt-4 select-none font-serif text-[24vw] font-normal leading-[0.82] tracking-[-0.035em] sm:text-[18vw] lg:text-[clamp(5.5rem,13.5vw,14rem)]"
             >
+              {/* The animated letters below are split into single characters, so this gives
+                  screen readers and search engines the heading as one clean phrase. */}
+              <span className="sr-only">
+                {SITE.name} — {SITE.role} in {SITE.location.split(",")[0]}
+              </span>{" "}
               <span aria-hidden className="block whitespace-nowrap">
                 <Letters text="Sachin" delay={0.15} />
-              </span>
+              </span>{" "}
               <span aria-hidden className="block whitespace-nowrap pl-[8vw] italic lg:pl-[5vw]">
                 <Letters text="Rathod" delay={0.4} />
                 <motion.span

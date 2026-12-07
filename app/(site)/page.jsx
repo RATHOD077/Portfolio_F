@@ -8,6 +8,8 @@ import PostList from "@/components/site/PostList";
 import Magnetic from "@/components/site/Magnetic";
 import Services from "@/components/site/Services";
 import Testimonials from "@/components/site/Testimonials";
+import Faq from "@/components/site/Faq";
+import JsonLd from "@/components/site/JsonLd";
 import { Reveal, RevealText } from "@/components/site/Reveal";
 import {
   getPosts,
@@ -20,6 +22,15 @@ import {
   yearsBuilding,
 } from "@/lib/content";
 import { INTRO } from "@/lib/site";
+import { FAQS } from "@/lib/faq";
+import { HOME_DESCRIPTION, HOME_TITLE, faqSchema, pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: HOME_TITLE,
+  absoluteTitle: true,
+  description: HOME_DESCRIPTION,
+  path: "/",
+});
 
 // 2×2 grid on phones, one row of four on desktop, with hairlines between cells.
 const STAT_CELL = [
@@ -45,6 +56,7 @@ export default async function HomePage() {
     ["testimonials", testimonials.length > 0],
     ["stats", projects.length > 0],
     ["blog", posts.length > 0],
+    ["faq", FAQS.length > 0],
   ]) {
     if (shown) numbers[key] = String(++n).padStart(2, "0");
   }
@@ -154,6 +166,10 @@ export default async function HomePage() {
           <PostList posts={posts.slice(0, 3)} />
         </section>
       )}
+
+      {/* FAQ — also published as FAQPage structured data for answer engines */}
+      <Faq items={FAQS} number={numbers.faq} />
+      <JsonLd data={faqSchema(FAQS)} />
     </>
   );
 }

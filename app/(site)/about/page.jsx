@@ -8,18 +8,37 @@ import Magnetic from "@/components/site/Magnetic";
 import { Reveal, RevealText } from "@/components/site/Reveal";
 import { getResumeUrl } from "@/lib/content";
 import { INTERESTS, PRINCIPLES, QUOTE, SITE, STORY, TIMELINE } from "@/lib/site";
+import JsonLd from "@/components/site/JsonLd";
+import { SCHEMA_IDS, absoluteUrl, breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "About",
+export const metadata = pageMetadata({
+  title: `About ${SITE.name} — Freelance Fullstack Developer, Mumbai`,
+  absoluteTitle: true,
   description:
-    "Sachin Rathod — Computer Engineer from Mumbai and freelance fullstack developer building websites, web apps and mobile apps.",
-};
+    "Meet Sachin Rathod — a Computer Engineer and freelance fullstack developer in Mumbai who builds websites, web apps and Flutter mobile apps for businesses.",
+  path: "/about",
+  type: "profile",
+});
 
 export default async function AboutPage() {
   const resume = await getResumeUrl();
 
   return (
     <>
+      <JsonLd
+        data={[
+          {
+            "@type": "ProfilePage",
+            url: absoluteUrl("/about"),
+            name: `About ${SITE.name}`,
+            mainEntity: { "@id": SCHEMA_IDS.person },
+          },
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ]),
+        ]}
+      />
       <PageHeader label="About" meta={SITE.location} title="Engineer by degree," italic="builder by habit." />
 
       <section className="container-site grid gap-12 pb-24 md:grid-cols-12 md:pb-36">

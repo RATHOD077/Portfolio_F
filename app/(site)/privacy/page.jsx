@@ -1,13 +1,15 @@
 import PageHeader from "@/components/site/PageHeader";
 import { SITE } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 // Privacy policy for the website and the Android app (also linked from Google Play).
 // Keep it in sync with what the site, app and API actually do.
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Privacy policy",
   description: `How ${SITE.name}'s website and Android app handle your information.`,
-};
+  path: "/privacy",
+});
 
 const UPDATED = "14 November 2026";
 

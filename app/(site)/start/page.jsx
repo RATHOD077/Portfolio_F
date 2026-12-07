@@ -1,11 +1,14 @@
 import PageHeader from "@/components/site/PageHeader";
 import ProjectPlanner from "@/components/site/ProjectPlanner";
 import { SITE } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Start a project",
-  description: `Plan your website, web app or mobile app in four quick steps, see a rough price and timeline straight away, and send the brief to ${SITE.name}, a freelance fullstack developer in Mumbai.`,
-};
+// Canonical is /start, so ?type=… links from the home page don't count as separate pages.
+export const metadata = pageMetadata({
+  title: "Website & App Cost Calculator",
+  description: `How much does a website or app cost? Pick what you need, get an instant price and timeline estimate in rupees, and send the brief to ${SITE.name}.`,
+  path: "/start",
+});
 
 // /start?type=mobile opens the planner with "Mobile app" already picked
 // (used by the service links on the home page).

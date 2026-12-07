@@ -9,6 +9,16 @@ const nextConfig = {
       { protocol: 'https', hostname: 'images.unsplash.com', pathname: '/**' },
     ],
   },
+  // Keep the admin panel out of search results (its pages are client components,
+  // so they can't export robots metadata themselves).
+  async headers() {
+    return [
+      {
+        source: '/admin/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;

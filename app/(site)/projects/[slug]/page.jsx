@@ -7,6 +7,8 @@ import { TestimonialQuote } from "@/components/site/Testimonials";
 import { getProject, getProjects, getTestimonials } from "@/lib/content";
 import { sanitizeCms } from "@/lib/sanitize";
 import { CATEGORY_LABELS, SITE, STATUS_LABELS } from "@/lib/site";
+import JsonLd from "@/components/site/JsonLd";
+import { breadcrumbSchema, pageMetadata, projectSchema } from "@/lib/seo";
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -20,11 +22,15 @@ export async function generateMetadata({ params }) {
   const project = await getProject(slug).catch(() => null);
   if (!project) return { title: "Project" };
   const type = CATEGORY_LABELS[project.category] ?? project.category;
-  return {
-    title: project.title,
-    description: project.shortDesc || `${project.title} — a ${type.toLowerCase()} project by ${SITE.name}.`,
-    openGraph: project.image ? { images: [{ url: project.image }] } : undefined,
-  };
+  const stack = project.tech.slice(0, 4).join(", ");
+  return pageMetadata({
+    title: `${project.title}: ${type} Project`,
+    description:
+      project.shortDesc ||
+      `${project.title} — a ${type.toLowerCase()} project by ${SITE.name}, freelance fullstack developer in Mumbai${stack ? `, built with ${stack}` : ""}.`,
+    path: `/projects/${project.slug}`,
+    images: project.image ? [{ url: project.image, alt: project.title }] : undefined,
+  });
 }
 
 export default async function ProjectPage({ params }) {
@@ -51,6 +57,16 @@ export default async function ProjectPage({ params }) {
 
   return (
     <article>
+      <JsonLd
+        data={[
+          projectSchema(project),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Work", path: "/projects" },
+            { name: project.title, path: `/projects/${project.slug}` },
+          ]),
+        ]}
+      />
       <header className="container-site pt-28 md:pt-40">
         <Reveal y={0} className="label-mono flex justify-between gap-6 border-t border-line pt-4 text-dim">
           <Link href="/projects" className="link-line">

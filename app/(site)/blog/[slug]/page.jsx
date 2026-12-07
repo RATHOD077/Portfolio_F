@@ -7,6 +7,8 @@ import { Reveal, RevealText } from "@/components/site/Reveal";
 import { getPost, getPosts } from "@/lib/content";
 import { sanitizeCms } from "@/lib/sanitize";
 import { SITE } from "@/lib/site";
+import JsonLd from "@/components/site/JsonLd";
+import { absoluteUrl, blogPostingSchema, breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const posts = await getPosts({ soft: true });
@@ -18,13 +20,19 @@ export async function generateMetadata({ params }) {
   const post = await getPost(slug).catch(() => null);
   if (!post) return { title: "Blog" };
   return {
-    title: post.title,
-    description: post.excerpt || `A post by ${SITE.name}.`,
-    openGraph: {
+    ...pageMetadata({
+      title: post.title,
+      description: post.excerpt || `${post.title} — a web development article by ${SITE.name}.`,
+      path: `/blog/${post.slug}`,
       type: "article",
-      publishedTime: post.date ?? undefined,
-      images: post.cover ? [{ url: post.cover }] : undefined,
-    },
+      images: post.cover ? [{ url: post.cover, alt: post.title }] : undefined,
+      openGraph: {
+        publishedTime: post.date ?? undefined,
+        authors: [absoluteUrl("/about")],
+        tags: post.tags,
+      },
+    }),
+    keywords: post.tags.length ? post.tags : undefined,
   };
 }
 
@@ -37,13 +45,23 @@ export default async function PostPage({ params }) {
 
   return (
     <article>
+      <JsonLd
+        data={[
+          blogPostingSchema(post),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ]),
+        ]}
+      />
       <header className="container-site pt-28 md:pt-40">
         <Reveal y={0} className="label-mono flex flex-wrap justify-between gap-4 border-t border-line pt-4 text-dim">
           <Link href="/blog" className="link-line">
             ← Blog
           </Link>
           <span>
-            {formatDate(post.date)}
+            {post.date ? <time dateTime={new Date(post.date).toISOString()}>{formatDate(post.date)}</time> : null}
             {post.readTime ? ` · ${post.readTime} min read` : ""}
           </span>
         </Reveal>
@@ -82,7 +100,12 @@ export default async function PostPage({ params }) {
             <Link href="/blog" className="label-mono link-line">
               ← All posts
             </Link>
-            <span className="label-mono text-dim">Written by {SITE.name}</span>
+            <span className="label-mono text-dim">
+              Written by{" "}
+              <Link href="/about" rel="author" className="link-line text-ink">
+                {SITE.name}
+              </Link>
+            </span>
           </div>
         </div>
       </div>
